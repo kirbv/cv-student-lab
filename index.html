@@ -1,62 +1,199 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CV — Your Name</title>
+    <title>CV — Кирилл Богданов</title>
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
     <main class="cv">
-      <header class="cv__header">
-        <h1>Your Name</h1>
-        <p class="cv__tagline">
-          One-line summary. Who you are, what you do, what you want next.
-        </p>
-        <ul class="cv__contacts">
-          <li><a href="mailto:you@example.com">you@example.com</a></li>
-          <li><a href="https://github.com/yourname">github.com/yourname</a></li>
-        </ul>
+      <header class="hero">
+        <div class="hero__copy">
+          <p class="eyebrow">CV / Data Science / git blame пока держится</p>
+          <h1>Кирилл Богданов</h1>
+          <p class="cv__tagline">
+            Студент матобеса, который превращает таблицы, графики и странные
+            выбросы в выводы. Если модель переобучилась, я сначала смотрю на
+            данные, потом на себя, потом на `git log`.
+          </p>
 
-        <!-- TODO: твой нестандартный элемент.
-             Пример: переключатель темы, anim, easter egg. -->
-        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
-          🌗
-        </button>
+          <ul class="cv__contacts" aria-label="Контакты">
+            <li><a href="mailto:kirillbogdanov@example.com">kirillb98@bk.ru</a></li>
+            <li><a href="https://github.com/kirillbogdanov">github.com/kirbv</a></li>
+            <li><a href="https://t.me/kirillbogdanov">t.me/n3gateve</a></li>
+          </ul>
+
+          <div class="hero__actions" aria-label="Переключатели резюме">
+            <button
+              id="theme-toggle"
+              class="icon-button"
+              type="button"
+              aria-label="Переключить тему"
+              title="Переключить тему"
+            >
+              ◐
+            </button>
+            <button id="interview-toggle" class="action-button" type="button" aria-pressed="false">
+              Режим собеседования
+            </button>
+            <button id="panic-button" class="action-button action-button--hot" type="button">
+              Кнопка паники
+            </button>
+          </div>
+
+          <div class="interview-call" aria-hidden="true">
+            <div class="call-topbar">
+              <span class="call-live">● live</span>
+              <span>Interview Room: data-science-trainee-final-final-v7</span>
+              <span id="call-timer">00:00</span>
+            </div>
+            <div class="call-grid">
+              <div class="call-tile call-tile--candidate">
+                <span class="call-avatar">КБ</span>
+                <span>Кирилл · ноутбук шумит как маленький дата-центр</span>
+              </div>
+              <div class="call-tile call-tile--hr">
+                <span class="call-avatar">HR</span>
+                <span>HR · “что делать, если accuracy слишком красивая?”</span>
+              </div>
+            </div>
+            <p id="call-caption" class="call-caption">
+              Подключение установлено. Микрофон молчит, датасет подозревает.
+            </p>
+            <div class="call-controls" aria-hidden="true">
+              <span>mic</span>
+              <span>cam</span>
+              <span>share</span>
+              <span>end?</span>
+            </div>
+          </div>
+        </div>
+
+        <figure class="hero__visual" aria-label="Карточка кандидата">
+          <div class="candidate-card">
+            <div class="candidate-card__topline">
+              <span>candidate #404</span>
+              <span>approved-ish</span>
+            </div>
+            <div class="avatar" aria-hidden="true">
+              <span class="avatar__hair"></span>
+              <span class="avatar__eye avatar__eye--left"></span>
+              <span class="avatar__eye avatar__eye--right"></span>
+              <span class="avatar__mouth"></span>
+              <span class="avatar__badge">DS</span>
+            </div>
+            <figcaption>
+              Статус: чистит датасет, ищет инсайты и не коммитит `data_final_2.csv`.
+            </figcaption>
+          </div>
+        </figure>
       </header>
 
-      <section>
-        <h2>About</h2>
-        <p>
-          Two or three sentences. What you care about, what you've shipped,
-          where you're heading.
+      <section class="section">
+        <div class="section__title">
+          <span>01</span>
+          <h2>About</h2>
+        </div>
+        <p
+          class="swapline"
+          data-fun="Люблю данные, которые сначала делают вид, что они нормальные, а потом внезапно показывают 47 пропусков, три дубликата и один столбец с названием `ну_это_точно_цена`."
+          data-serious="Изучаю Data Science: анализ данных, Python, визуализацию, основы машинного обучения и аккуратную работу с Git. Умею разбирать задачу, проверять гипотезы и доводить результат до понятного вывода."
+        >
+          Люблю данные, которые сначала делают вид, что они нормальные, а потом
+          внезапно показывают 47 пропусков, три дубликата и один столбец с
+          названием `ну_это_точно_цена`.
         </p>
+
+        <div class="status-grid" aria-label="Короткие факты">
+          <div class="status-card">
+            <strong>0.93</strong>
+            <span>подозрительная accuracy, после которой начинается расследование</span>
+          </div>
+          <div class="status-card">
+            <strong>git?</strong>
+            <span>commit сначала маленький, потом “почему тут 900 строк diff?”</span>
+          </div>
+          <div class="status-card">
+            <strong>NaN</strong>
+            <span>уровень доверия к файлу `final_final_really.csv`</span>
+          </div>
+        </div>
       </section>
 
-      <section>
-        <h2>Experience / Projects</h2>
-        <article>
-          <h3>Project / Role Title</h3>
-          <p class="cv__meta">Company / Context · 2024 — now</p>
-          <p>What you did. Why it mattered. What shipped.</p>
-        </article>
-        <article>
-          <h3>Another One</h3>
-          <p class="cv__meta">Context · 2023</p>
-          <p>Same shape. Keep it tight.</p>
-        </article>
+      <section class="section">
+        <div class="section__title">
+          <span>02</span>
+          <h2>Experience / Projects</h2>
+        </div>
+
+        <div class="project-list">
+          <article class="project-card">
+            <p class="cv__meta">Учебный проект · 2026</p>
+            <h3>CV Lab: резюме, которое прошло через CI</h3>
+            <p>
+              Собрал сайт-резюме на Vite, добавил интерактив, проверил линтером
+              и подготовил к деплою. GitHub Actions смотрел строго, но справедливо.
+            </p>
+          </article>
+
+          <article class="project-card">
+            <p class="cv__meta">Data Science практика · 2025</p>
+            <h3>Операция “Почистить датасет и не потерять смысл”</h3>
+            <p>
+              Анализировал таблицы, искал пропуски, строил графики и проверял
+              гипотезы. Выяснил, что “просто удалить строки” — это не стратегия,
+              а начало будущего `git revert`.
+            </p>
+          </article>
+
+          <article class="project-card">
+            <p class="cv__meta">Личный эксперимент · 2025</p>
+            <h3>Пульт паники для резюме и git-тревожности</h3>
+            <p>
+              Добавил нестандартный элемент: режим собеседования, случайные
+              реплики, шкалу паники и визуальный хаос. Теперь сайт честно
+              показывает, что бывает после `git push --force` в учебной группе.
+            </p>
+          </article>
+        </div>
       </section>
 
-      <section>
-        <h2>Skills</h2>
-        <ul class="cv__skills">
-          <li>JavaScript</li>
-          <li>Git</li>
-          <li>CI/CD</li>
-          <li>Other thing you actually know</li>
-        </ul>
+      <section class="section section--split">
+        <div>
+          <div class="section__title">
+            <span>03</span>
+            <h2>Skills</h2>
+          </div>
+          <ul class="cv__skills">
+            <li>Python</li>
+            <li>pandas</li>
+            <li>NumPy</li>
+            <li>Matplotlib</li>
+            <li>scikit-learn</li>
+            <li>SQL</li>
+            <li>Jupyter</li>
+            <li>Статистика</li>
+            <li>ML basics</li>
+            <li>Git</li>
+            <li>GitHub Actions</li>
+            <li>HTML/CSS</li>
+          </ul>
+        </div>
+
+        <aside class="control-panel" aria-label="Пульт резюме">
+          <h2>Пульт резюме</h2>
+          <output id="panic-output" class="panic-output" aria-live="polite">
+            Всё спокойно. CI зелёный, `git status` почти не осуждает.
+          </output>
+          <div class="panic-meter" aria-hidden="true">
+            <span id="panic-meter-fill"></span>
+          </div>
+        </aside>
       </section>
     </main>
+
+    <div id="toast-zone" class="toast-zone" aria-hidden="true"></div>
 
     <script type="module" src="./src/main.js"></script>
   </body>
